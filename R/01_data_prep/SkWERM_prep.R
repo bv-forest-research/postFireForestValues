@@ -131,4 +131,6 @@ plot_treatments <- plot_treatments |>
   select(PolyID = PlotID, BCLCS_LV_1, BCLCS_LV_2, BCLCS_LV_3, BCLCS_LV_4, 
          BGC_ZONE = ZONE, BGC_SUBZONE = SUBZONE, BGC_VRT = VARIANT, BGC_PHASE = PHASE,
          PROJ_AGE_1, SLOPE, ELEV, ASPECT, SITE_M3A, CR_CLOSURE, STRCT, starts_with("BAPH"))
-plot_treatments
+# Export final SKWERM input table
+fwrite(plot_treatments,
+       file.path(out_dir, "SKWERM_plot_treatments.csv"))
